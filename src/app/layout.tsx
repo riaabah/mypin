@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "./favicon.ico";
+import HeaderWithBackground from "./(pages)/(landing)/components/page1bg";
+import Header from "@/components/header";
+import { ThemeProvider } from "next-themes"
+import wallpaper1 from "@/../../public/wallpaper1.png";
+import { cn } from "@/lib/utils"
+import Analytics from '@/components/analytics'
+import Footer from "@/components/footer/footer"
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +32,48 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className="w-full">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <Header />
+
+          {/* Scrollable container with snap */}
+          <div className="h-screen overflow-y-scroll snap-y snap-mandatory scrollbar-hide">
+            {/* Page 1 */}
+            <section className="h-screen w-full bg-white-200 snap-start flex items-center justify-center">
+              <h1 className="text-4xl font-bold">Page 1</h1>
+            </section>
+
+            {/* Page 2 */}
+            <section className="h-screen w-full bg-white-200 snap-start flex items-center justify-center">
+              <h1 className="text-4xl font-bold">Page 2</h1>
+            </section>
+
+            {/* Page 3 */}
+            <section
+              className="h-screen w-full snap-start flex items-center justify-center"
+              style={{ backgroundColor: "#FFFD92" }}
+            >
+              <h1 className="text-4xl font-bold">Page 3</h1>
+            </section>
+
+            {/* Page 4 */}
+
+            <section
+              className="h-screen w-full snap-start flex items-center justify-center"
+              style={{ backgroundColor: "#DAFFF6" }}
+            >
+              <h1 className="text-4xl font-bold">Page 4</h1>
+            </section>
+
+            {/* Page 5 */}
+            <section className="h-screen w-full snap-start flex items-center justify-center bg-[#FFE2EB]">
+              <h1 className="text-4xl font-bold">Page 5</h1>
+            </section>
+          </div>
+          <HeaderWithBackground />
+          <Footer className="fixed bottom-0 w-full" />
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );

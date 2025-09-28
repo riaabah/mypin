@@ -1,0 +1,72 @@
+import Link from 'next/link'
+
+import { siteConfig } from '@/data/app'
+import { cn } from '@/lib/utils'
+
+const Footer = ({ className }: { className?: string }) => {
+  return (
+    <footer
+      className={cn(
+        "sticky down-0 z-50 h-20 w-full bg-white",
+        className
+      )}
+    >
+      <div
+        className={cn(
+          "container flex flex-col items-center justify-between gap-4",
+          "md:h-20",
+          "md:flex-row"
+        )}
+      >
+        <div className={cn("flex flex-col gap-2")}>
+          <p
+            className={cn(
+              "text-center text-sm leading-loose text-muted-foreground",
+              "md:text-left"
+            )}
+          >
+            Developed by{" "}
+            <Link
+              href={siteConfig.author.url}
+              target="_blank"
+              rel="noreferrer"
+              className={cn("font-medium underline underline-offset-4")}
+            >
+              {siteConfig.author.name}
+            </Link>
+          </p>
+          <Link
+            href="https://github.com/bonabrian/snxtw"
+            target="_blank"
+            rel="noreferrer"
+            className={cn(
+              "text-center text-xs leading-loose text-muted-foreground",
+              "md:text-left",
+              "hover:underline hover:underline-offset-4"
+            )}
+          >
+            See recent updates on GitHub
+          </Link>
+        </div>
+        <div
+          className={cn(
+            "space-x-4 text-center text-sm leading-loose text-muted-foreground",
+            "md:text-left"
+          )}
+        >
+          <Link
+            href="#"
+            className={cn(
+              "font-semibold",
+              "hover:underline hover:underline-offset-4"
+            )}
+          >
+            About
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer
